@@ -10,14 +10,14 @@ export function FaqsSection({ t, navigate }) {
   return (
     <section className="tinted">
       <div className="shell section faqs">
-        <div>
+        <div data-reveal="up">
           <span className="eyebrow">{t.faqs.eyebrow}</span>
           <h2>{t.faqs.heading}</h2>
           <a className="textlink" href="/contact" onClick={(e) => handleNav(e, '/contact')}>
             {t.faqs.askLink}
           </a>
         </div>
-        <div>
+        <div data-reveal="up" style={{ '--d': '0.1s' }}>
           {t.faqs.items.map((item) => (
             <details key={item.q}>
               <summary>

@@ -3,14 +3,17 @@ import { BookOpen, Play } from 'lucide-react';
 export function ResourcesGrid({ items, lang, onOpenArticle }) {
   return (
     <div className="resources">
-      {items.map((item) => {
+      {items.map((item, idx) => {
         const copy = item[lang];
+        const revealStyle = { '--d': `${(idx % 4) * 0.07}s` };
         if (item.type === 'article') {
           return (
             <button
               type="button"
               className="resource"
               key={item.id}
+              data-reveal="up"
+              style={revealStyle}
               onClick={() => onOpenArticle(item)}
             >
               <div className="media">
@@ -32,6 +35,8 @@ export function ResourcesGrid({ items, lang, onOpenArticle }) {
             href={item.href}
             target="_blank"
             rel="noreferrer"
+            data-reveal="up"
+            style={revealStyle}
           >
             <div className="media">
               <img src={item.image} alt="" loading="lazy" />

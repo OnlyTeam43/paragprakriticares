@@ -3,10 +3,15 @@ import { PROGRAMS } from '../data/content.js';
 export function ProgramsGrid({ lang, t, showFee = false, onOpenProgram, onAskFee }) {
   return (
     <div className="cards">
-      {PROGRAMS.map((program) => {
+      {PROGRAMS.map((program, idx) => {
         const copy = program[lang];
         return (
-          <article className="card" key={program.id}>
+          <article
+            className="card"
+            key={program.id}
+            data-reveal="up"
+            style={{ '--d': `${idx * 0.1}s` }}
+          >
             <button
               type="button"
               className="photo-btn"

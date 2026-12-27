@@ -12,8 +12,9 @@ export function CoachSection({ t, tinted = false, isPage = false, navigate, onWo
         alt={t.coach.alt}
         loading="lazy"
         src="/images/feature-3.webp"
+        data-reveal="img"
       />
-      <div>
+      <div data-reveal="up" style={{ '--d': '0.12s' }}>
         <span className="eyebrow">{t.coach.eyebrow}</span>
         {isPage ? <h1>{t.coach.pageHeading}</h1> : <h2>{t.coach.homeHeading}</h2>}
         <p>{t.coach.p1}</p>

@@ -10,3 +10,16 @@
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center;background:var(--light)}
 .login p{max-width:420px;color:var(--ink)}
 .login button{color:var(--forest);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+
+/* Scroll-triggered reveals */
+@media (prefers-reduced-motion:no-preference){
+  [data-reveal="up"]{opacity:0;translate:0 22px;transition:opacity .65s cubic-bezier(.22,1,.36,1) var(--d,0s),translate .65s cubic-bezier(.22,1,.36,1) var(--d,0s),box-shadow .28s ease}
+  [data-reveal="up"].is-in{opacity:1;translate:0 0}
+  .card[data-reveal="up"].is-in:hover,.resource[data-reveal="up"].is-in:hover{transition:translate .28s ease,box-shadow .28s ease}
+  [data-reveal="img"]{opacity:0;scale:1.045;clip-path:inset(6% 0 0 0 round 24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),scale .9s cubic-bezier(.22,1,.36,1),clip-path .85s cubic-bezier(.22,1,.36,1)}
+  [data-reveal="img"].is-in{opacity:1;scale:1;clip-path:inset(0 0 0 0 round 24px)}
+  .steps[data-reveal="steps"] li{opacity:0;translate:-10px 0;transition:opacity .45s cubic-bezier(.22,1,.36,1),translate .45s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+  .steps[data-reveal="steps"].is-in li{opacity:1;translate:0 0}
+  .steps[data-reveal="steps"] li svg{scale:.4;opacity:0;transition:scale .4s cubic-bezier(.34,1.56,.64,1),opacity .35s ease;transition-delay:calc(var(--d,0s) + .08s)}
+  .steps[data-reveal="steps"].is-in li svg{scale:1;opacity:1}
+}

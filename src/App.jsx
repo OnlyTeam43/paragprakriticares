@@ -26,6 +26,7 @@ import { ResourcesGrid } from './components/ResourcesGrid.jsx';
 import { FaqsSection } from './components/FaqsSection.jsx';
 import { EnquiryForm } from './components/EnquiryForm.jsx';
 import { Modal } from './components/Modal.jsx';
+import { useScrollReveal } from './hooks/useScrollReveal.js';
 
 const BENEFIT_ICONS = {
   video: Video,
@@ -62,6 +63,8 @@ export default function App() {
 
   const t = COPY[lang];
   const waUrl = getDefaultWhatsAppUrl(lang);
+
+  useScrollReveal([path, hubFilter]);
 
   const navigate = useCallback((to) => {
     const next = normalizePath(to);
@@ -201,10 +204,15 @@ export default function App() {
 
         <section className="benefits">
           <div className="shell">
-            {t.benefits.map((b) => {
+            {t.benefits.map((b, idx) => {
               const Icon = BENEFIT_ICONS[b.icon];
               return (
-                <div className="benefit" key={b.title}>
+                <div
+                  className="benefit"
+                  key={b.title}
+                  data-reveal="up"
+                  style={{ '--d': `${idx * 0.07}s` }}
+                >
                   <Icon size={34} strokeWidth={1.6} aria-hidden="true" />
                   <div>
                     <strong>{b.title}</strong>
@@ -217,7 +225,7 @@ export default function App() {
         </section>
 
         <section className="shell section" id="programs">
-          <div className="section-head">
+          <div className="section-head" data-reveal="up">
             <div>
               <span className="eyebrow">{t.programsSection.eyebrow}</span>
               <h2>{t.programsSection.heading}</h2>
@@ -243,7 +251,7 @@ export default function App() {
         <LiveClassesSplit t={t} navigate={navigate} />
 
         <section className="shell section hub">
-          <div className="section-head">
+          <div className="section-head" data-reveal="up">
             <div>
               <span className="eyebrow">{t.hub.eyebrow}</span>
               <h2>{t.hub.heading}</h2>
@@ -288,7 +296,7 @@ export default function App() {
             onAskFee={(id) => openJoin(id)}
           />
 
-          <div className="compare">
+          <div className="compare" data-reveal="up">
             <h2>{t.programsSection.compareHeading}</h2>
             {PROGRAMS.map((program) => {
               const copy = program[lang];
@@ -323,7 +331,7 @@ export default function App() {
           navigate={navigate}
           onJoinClick={() => openJoin('live')}
         >
-          <div className="schedule">
+          <div className="schedule" data-reveal="up">
             <h2>{t.live.scheduleHeading}</h2>
             <div className="slot">
               <CalendarDays size={24} strokeWidth={2} aria-hidden="true" />
@@ -355,7 +363,7 @@ export default function App() {
           onWorkClick={() => openJoin('')}
         />
         <section className="shell section hub">
-          <div className="section-head">
+          <div className="section-head" data-reveal="up">
             <div>
               <span className="eyebrow">{t.hub.eyebrow}</span>
               <h2>{t.hub.heading}</h2>
@@ -418,7 +426,7 @@ export default function App() {
   function renderContact() {
     return (
       <section className="shell section contact">
-        <div>
+        <div data-reveal="up">
           <h1>{t.contact.heading}</h1>
           <p>{t.contact.sub}</p>
           <a
@@ -439,7 +447,9 @@ export default function App() {
             </a>
           </div>
         </div>
-        <EnquiryForm lang={lang} t={t} title={t.contact.formHeading} />
+        <div data-reveal="up" style={{ '--d': '0.1s' }}>
+          <EnquiryForm lang={lang} t={t} title={t.contact.formHeading} />
+        </div>
       </section>
     );
   }
@@ -447,9 +457,9 @@ export default function App() {
   function renderPrivacy() {
     return (
       <section className="shell section legal">
-        <h1>{t.privacy.heading}</h1>
-        {t.privacy.sections.map((section) => (
-          <div key={section.title}>
+        <h1 data-reveal="up">{t.privacy.heading}</h1>
+        {t.privacy.sections.map((section, sIdx) => (
+          <div key={section.title} data-reveal="up" style={{ '--d': `${sIdx * 0.08}s` }}>
             <h3>{section.title}</h3>
             {section.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
