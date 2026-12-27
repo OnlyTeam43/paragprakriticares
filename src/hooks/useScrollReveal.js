@@ -24,12 +24,25 @@ export function useScrollReveal(deps = []) {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0, rootMargin: '0px 0px 40px 0px' }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    const viewBottom = window.innerHeight + 40;
+    const rafId = requestAnimationFrame(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < viewBottom) {
+          el.classList.add('is-in');
+        } else {
+          observer.observe(el);
+        }
+      });
+    });
 
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
